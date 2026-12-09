@@ -77,6 +77,8 @@ Each event has an `event_type` field describing what it is. The values depend on
 
 Events that came from an upstream provider carry that provider's event id — `espn_id` or `sportsdataio_id` — so you can join them against another feed.
 
+Events an exchange lists carry `exchange_links`: each names the exchange and its own id for the event. An exchange can list one event under several ids (a game's winner, spread and total markets), and each id names one event only.
+
 ### Entities
 
 An **entity** is an abstract participant that can appear across many events and seasons. Entity types:
@@ -215,6 +217,8 @@ GET /api/v1/events/{id}             → single event with full details
 | `start_date_to` | Events starting before this time (RFC 3339) | `2026-09-17T00:00:00Z` |
 | `conference_uri` | Events with a competitor in this conference, by the uri `/competitions/{uri}/conferences` lists (college sports) | `sec` |
 | `ranked` | `true` keeps events with a competitor in the AP Top 25 in force at the event's start. Needs `competition_uri`; `ncaaf`, `ncaab` and `ncaaw` only | `true` |
+| `exchange` | Events an exchange lists: `cdna`, `kalshi`, `polymarket-us` or `novig` | `cdna` |
+| `exchange_id` | The event the exchange lists under this id. Needs `exchange` | `3f0c2a9e-7b1d-4c55-9e2a-1d8b6f4e0a17` |
 | `include_historical` | Also return selections no longer offered | `true` |
 | `sort` | `field:direction`, comma-separated. Fields: `start_date`, `end_date`, `name`, `status` | `start_date:asc` |
 | `page` | Page number, starting at 1 | `2` |
@@ -298,6 +302,7 @@ There is no streaming or webhook feed; poll the REST endpoints.
 | `child_events` | EventSummary[] | no | Sub-events if this is a parent |
 | `markets` | Market[] | yes | Betting markets (may be empty) |
 | `results` | EventResultPlacement[] | no | Result placements for completed events |
+| `exchange_links` | ExchangeLink[] | no | The ids exchanges list this event under |
 | `metadata` | object | no | Provider-specific fields, varies by discipline (e.g. `best_of` on tennis matches: 3 or 5 sets) |
 | `espn_id` | string | no | ESPN's id for this event |
 | `sportsdataio_id` | string | no | SportsDataIO's id for this event |
@@ -459,6 +464,15 @@ Present only on completed events. The `results` array is ordered by placement as
 `score` is whatever that sport counts: `{ "points": 24 }` in American football, `{ "goals": 2 }` in soccer, and in tennis a per-set breakdown plus `sets_won` and `games_won`. Read the keys the discipline documents rather than assuming a shape.
 
 **A draw puts every tied side at `placement: 1`.** Code that reads "placement 1 = the winner" will report two winners on a drawn match. How the moneyline then settles depends on whether the market offers a draw: where a `Draw` selection exists it wins and both sides lose, and where none exists every side pushes.
+
+### ExchangeLink
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `exchange` | string | `cdna`, `kalshi`, `polymarket-us` or `novig` |
+| `exchange_id` | string | The exchange's own id for the event |
+
+Ordered by exchange, then id. Absent when no exchange is linked.
 
 ---
 
