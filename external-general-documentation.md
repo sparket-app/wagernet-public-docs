@@ -297,7 +297,7 @@ There is no streaming or webhook feed; poll the REST endpoints.
 | `competitors` | Competitor[] | yes | Who is competing (may be empty) |
 | `child_events` | EventSummary[] | no | Sub-events if this is a parent |
 | `markets` | Market[] | yes | Betting markets (may be empty) |
-| `results` | EventResultPlacement[] | no | Result placements for completed events |
+| `results` | EventResultEntry[] | no | What happened to each participant, for completed events |
 | `metadata` | object | no | Provider-specific fields, varies by discipline (e.g. `best_of` on tennis matches: 3 or 5 sets) |
 | `espn_id` | string | no | ESPN's id for this event |
 | `sportsdataio_id` | string | no | SportsDataIO's id for this event |
@@ -446,19 +446,20 @@ A grouping of a competition's teams, recorded on college teams only.
 | `total` | integer | Events matching the filters, across all pages |
 | `total_pages` | integer | Number of pages |
 
-### EventResultPlacement
+### EventResultEntry
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `entity_id` | string | UUID of the competitor entity |
-| `placement` | integer | Finishing position (1 = winner). Multiple entities at placement 1 = draw/tie. |
+| `outcome` | string | Optional — what happened, in a word: `won`, `lost`, `drew`. Omitted where the event only ranks, as in a chart |
+| `placement` | integer | Rank in the event. In a contest without ranks: 1 for a winner and for both sides of a draw, 2 for a loser |
 | `score` | object | Optional — the final score, shaped by the sport |
 
 Present only on completed events. The `results` array is ordered by placement ascending.
 
 `score` is whatever that sport counts: `{ "points": 24 }` in American football, `{ "goals": 2 }` in soccer, and in tennis a per-set breakdown plus `sets_won` and `games_won`. Read the keys the discipline documents rather than assuming a shape.
 
-**A draw puts every tied side at `placement: 1`.** Code that reads "placement 1 = the winner" will report two winners on a drawn match. How the moneyline then settles depends on whether the market offers a draw: where a `Draw` selection exists it wins and both sides lose, and where none exists every side pushes.
+**A draw puts every tied side at `placement: 1`.** Read `outcome` to tell a draw (`drew`) from a win: code that reads "placement 1 = the winner" will report two winners on a drawn match. How the moneyline then settles depends on whether the market offers a draw: where a `Draw` selection exists it wins and both sides lose, and where none exists every side pushes.
 
 ---
 
