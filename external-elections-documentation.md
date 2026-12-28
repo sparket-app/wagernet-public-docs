@@ -86,7 +86,7 @@ The outcomes are of one of two kinds:
 | Outcome kind | Selection `outcome` | Competitor entity type |
 |---|---|---|
 | The parties contesting the seat | `"Democratic Party"`, `"Republican Party"` | `party` |
-| The people running | `"Ro Khanna"`, `"Xavier Becerra"` | `candidate` |
+| The people running | `"Ro Khanna"`, `"Xavier Becerra"` | `person` |
 
 **Which kind a race uses follows the source contract and changes over time.** A race listed
 with party outcomes can be relisted with the candidates named instead once they are known,
@@ -109,7 +109,7 @@ Republican Party and Ken Block. This shape is rare.
 
 Every competitor has `role: "competitor"` — there is no home or away in an election.
 
-Entities are of type `party` or `candidate`, and both carry `discipline_uri: "us-elections"`. Entity URIs are the name normalised — `democratic-party`, `republican-party`, `ro-khanna`. A person is one entity across every race they appear in, so a candidate standing for two offices resolves to the same `id` and `uri` in both.
+Entities are of type `party` or `person`, and both carry `discipline_uri: "us-elections"`. Entity URIs are the name normalised — `democratic-party`, `republican-party`, `ro-khanna`. A person is one entity across every race they appear in, so a candidate standing for two offices resolves to the same `id` and `uri` in both.
 
 There are exactly two party entities. Candidate entities grow with the field and now number
 in the thousands.
@@ -281,8 +281,8 @@ Filed as a party race by the source and later relabelled with the candidates, so
   "competitors": [
     { "entity": { "uri": "democratic-party", "type": "party", "discipline_uri": "us-elections", "name": "Democratic Party" }, "role": "competitor" },
     { "entity": { "uri": "republican-party", "type": "party", "discipline_uri": "us-elections", "name": "Republican Party" }, "role": "competitor" },
-    { "entity": { "uri": "katy-padilla-stout", "type": "candidate", "discipline_uri": "us-elections", "name": "Katy Padilla Stout" }, "role": "competitor" },
-    { "entity": { "uri": "brandon-herrera", "type": "candidate", "discipline_uri": "us-elections", "name": "Brandon Herrera" }, "role": "competitor" }
+    { "entity": { "uri": "katy-padilla-stout", "type": "person", "discipline_uri": "us-elections", "name": "Katy Padilla Stout" }, "role": "competitor" },
+    { "entity": { "uri": "brandon-herrera", "type": "person", "discipline_uri": "us-elections", "name": "Brandon Herrera" }, "role": "competitor" }
   ],
   "markets": [
     {
@@ -320,8 +320,8 @@ Fetched with `include_historical=true`; the default view returns only the two cu
   "event_type": "election",
   "competition": { "uri": "us-governor", "name": "US Governors", "country": "US", "discipline_uri": "us-elections" },
   "competitors": [
-    { "entity": { "id": "9c376bf2-...", "uri": "eleni-kounalakis", "type": "candidate", "discipline_uri": "us-elections", "name": "Eleni Kounalakis" }, "role": "competitor" },
-    { "entity": { "id": "836277d6-...", "uri": "chad-bianco", "type": "candidate", "discipline_uri": "us-elections", "name": "Chad Bianco" }, "role": "competitor" }
+    { "entity": { "id": "9c376bf2-...", "uri": "eleni-kounalakis", "type": "person", "discipline_uri": "us-elections", "name": "Eleni Kounalakis" }, "role": "competitor" },
+    { "entity": { "id": "836277d6-...", "uri": "chad-bianco", "type": "person", "discipline_uri": "us-elections", "name": "Chad Bianco" }, "role": "competitor" }
   ],
   "markets": [
     {

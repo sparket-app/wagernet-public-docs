@@ -85,10 +85,12 @@ An **entity** is an abstract participant that can appear across many events and 
 |------|-------------|---------|
 | `team` | An organization or squad | Devils, Kansas City Chiefs |
 | `player` | An individual competitor | Iturbide, Ben Shelton |
-| `pair` | Two players competing together | Iturbide & Ubilla |
+| `pair` | People together: two players, or others named as one | Iturbide & Ubilla |
 | `party` | A political party | Democratic Party |
-| `candidate` | A person standing for office | Ro Khanna |
-| `participant` | A generic participant (when type is unclear) | — |
+| `person` | A person who is not an athlete: someone standing for office, a director, an actor | Ro Khanna |
+| `work` | A film, a show or a song | The Diplomat |
+| `person_work` | People together with a work of theirs | Christopher Nolan – The Odyssey |
+| `participant` | An answer that is no thing of its own | Any other movie |
 
 Each entity has a globally unique `uri` that stays stable across re-imports. Most are the normalised name (e.g. `los-angeles-dodgers`, `ben-shelton`); some carry a source prefix (e.g. `wjal-devils`, `wjal-iturbide-44`).
 
@@ -103,7 +105,7 @@ Entities also have an optional `discipline_uri` field that indicates which disci
 ### Competitors
 
 A **competitor** is an entity participating in a specific event. Each competitor has:
-- `entity` — the entity object (team, player, pair, party or candidate)
+- `entity` — the entity object (team, player, pair, party, person, work…)
 - `role` — their position in the event, typically `home` or `away`. Where home/away doesn't apply — a race, an election, a multi-way field — the role is `competitor` or `participant`.
 - `ranking` — on a ranked college team, its place in the AP Top 25 in force at the event's start. Omitted for an unranked team and for every competition without a poll (`ncaaf`, `ncaab` and `ncaaw` have one).
 
@@ -386,7 +388,7 @@ A grouping of a competition's teams, recorded on college teams only.
 |-------|------|-------------|
 | `id` | string | UUID |
 | `uri` | string | Globally unique, stable identifier |
-| `type` | string | `team`, `player`, `pair`, `party`, `candidate`, or `participant` |
+| `type` | string | `team`, `player`, `pair`, `party`, `person`, `work`, `person_work` or `participant` |
 | `discipline_uri` | string | Optional — discipline this entity belongs to (e.g. `baseball`, `american-football`). Used to disambiguate entities across sports. |
 | `name` | string | Display name |
 | `provider_ids` | object | Optional — upstream provider → that provider's id for this entity |
