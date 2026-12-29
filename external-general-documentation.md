@@ -125,8 +125,11 @@ A **market** is a betting category on an event. Market types:
 | `game_spread` | Games difference (handicap), where `spread` counts a larger unit — sets, in tennis |
 | `game_totals` | Over/under on total games |
 | `to_advance` | Which side progresses, decided including extra time and penalties |
+| `yes_no` | One question about the event, such as whether a candidate wins an election or a film scores 75 or more. Its selections are `Yes` and `No` |
 
-Where a draw is possible — soccer, for example — the moneyline has a third `Draw` selection. A selection does not carry the entity it belongs to, so match a selection to a competitor by its `outcome`, which is the competitor's display name (or `Over` / `Under` / `Draw`).
+An event can have several `yes_no` markets, and the order of `markets` is not fixed. Pick a market by its `type`, and a question by its `id`.
+
+Where a draw is possible — soccer, for example — the moneyline has a third `Draw` selection. A selection does not carry the entity it belongs to, so match a selection to a competitor by its `outcome`, which is the competitor's display name (or `Over` / `Under` / `Draw`, and `Yes` / `No` in a `yes_no` market).
 
 Not all events have markets. Some data sources provide events without odds, in which case `markets` will be an empty array.
 
@@ -407,7 +410,10 @@ A grouping of a competition's teams, recorded on college teams only.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | string | UUID |
-| `type` | string | `moneyline`, `spread`, `totals`, `game_spread`, or `game_totals` |
+| `type` | string | `moneyline`, `spread`, `totals`, `game_spread`, `game_totals`, `to_advance` or `yes_no` |
+| `name` | string | What a `yes_no` market asks about, in short: "Matt Damon", "75+". Absent for other types |
+| `rule` | string | When a `yes_no` market is a yes, in words. Absent for other types |
+| `closes_at` | string | When a `yes_no` market is suggested to close (ISO 8601, UTC). Absent when there is no such time |
 | `selections` | Selection[] | The betting options |
 
 ### Selection
@@ -415,7 +421,7 @@ A grouping of a competition's teams, recorded on college teams only.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | string | UUID |
-| `outcome` | string | What you're betting on — a competitor's display name, or `Over` / `Under` / `Draw` |
+| `outcome` | string | What you're betting on — a competitor's display name, `Over` / `Under` / `Draw`, or `Yes` / `No` |
 | `odds_decimal` | number | Decimal odds (e.g. 1.95), margin removed. Absent until the market is priced. |
 | `point` | number | Optional — the line for spread/totals (e.g. -3.5, 45.5) |
 | `result` | string | Optional — resolution result: `won`, `lost`, `void`, or `push`. Null when unresolved. |

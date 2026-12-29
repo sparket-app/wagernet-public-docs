@@ -173,7 +173,7 @@ own settled `result`. Pass `include_historical=true` to see them, and filter odd
 
 A title race is an event of its own: `event_type: "championship"`, named after its season
 (`NFL 2026 Champion`), filed in the season with no stage. Its contenders are every team, each
-with `role: "competitor"`, and it carries one `moneyline` market with a selection per team.
+with `role: "competitor"`, and it carries one `moneyline` market with a selection per team. `yes_no` markets, one for each team an exchange asks about, can stand beside it.
 It is not the Super Bowl game, which stays a `match` between the two finalists.
 
 - **Dates:** `start_date` is the start of the season, `end_date` the day the title is

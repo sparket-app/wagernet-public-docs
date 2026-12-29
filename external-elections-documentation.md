@@ -79,9 +79,12 @@ size.
 
 ## Events
 
-Every election event has `event_type: "election"` and exactly **one market**, of type `moneyline`. The market has **one selection per contested outcome**, and the field is mutually exclusive: exactly one selection wins.
+Every election event has `event_type: "election"` and one market of type `moneyline`, which carries the odds. It has **one selection per contested outcome**, and the field is mutually exclusive: exactly one selection wins.
 
-The outcomes are of one of two kinds:
+Beside it an event can have markets of type `yes_no`, one for each question an exchange asks about the race, such as whether a candidate wins. They have the
+selections `Yes` and `No`, and no price today. The order of `markets` is not fixed: **pick the market by its `type`**, never by its place in the array.
+
+The outcomes of the `moneyline` are of one of two kinds:
 
 | Outcome kind | Selection `outcome` | Competitor entity type |
 |---|---|---|
@@ -130,7 +133,7 @@ These prices do not come from a bookmaker. They originate on a regulated event e
 implied_probability = 1 / odds_decimal
 ```
 
-There is no line to price against, so election selections carry **no `point`** — no spread, no total, no handicap. `moneyline` is the only market type.
+There is no line to price against, so election selections carry **no `point`** — no spread, no total, no handicap. `moneyline` is the only market type with odds.
 
 Two consequences worth designing for:
 
